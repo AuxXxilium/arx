@@ -4,6 +4,10 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+## 1.1.17
+
+*2026-12-02*
+
 **Sound and beep**
 - The HD-audio modules now carry beep support, on the stock and the custom kernel, for boards whose speaker hangs off the onboard sound chip (for example Fujitsu CELSIUS) instead of a buzzer of its own.
 
