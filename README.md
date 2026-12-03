@@ -136,6 +136,22 @@ Graphics, from arc-custom's kernel:
 
 ---
 
+## 🐳 Docker
+
+Arx also runs in Docker. The image [`auxxxilium/arx`](https://hub.docker.com/r/auxxxilium/arx) runs the loader and DSM in a QEMU/KVM virtual machine, on a Linux host with KVM. On its first start it downloads the latest Arx release and checks its hash. From then on the loader, its settings and DSM live in your volume, so you can recreate the container without losing anything.
+
+```sh
+docker run -d --name arx --device /dev/kvm --stop-timeout 130 \
+  -v /srv/arx:/storage \
+  -p 5000:5000 -p 5001:5001 -p 7080:7080 \
+  -e RAM_SIZE=6G -e CPU_CORES=4 -e DISK_SIZE=64G \
+  auxxxilium/arx
+```
+
+Open the loader at `http://<host>:7080` and build it, then install DSM at `http://<host>:5000`. Settings, updates, network modes and Docker Compose: [docker.md](https://github.com/AuxXxilium/arc/blob/main/docker.md).
+
+---
+
 ## ⬆️ Updates
 
 Arx updates itself. Under **Update**, a running loader finds the latest release, checks it against its hash and replaces its own files — as Arc's updater does. Your settings, password and `p3/users` stay; build the loader again afterwards.
