@@ -4,6 +4,10 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+## 1.1.18
+
+*2026-12-03*
+
 **Disk hibernation**
 - On UGREEN boxes, LED control keeps its program and its LED tool in memory, so its hourly LED and disk checks no longer wake sleeping disks.
 - With Reduce logs, the two LED messages DSM writes while the disks sleep on models without an LED description (for example SA6400) are no longer logged, so they no longer wake the disks.
