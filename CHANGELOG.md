@@ -4,6 +4,10 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+## 1.1.19
+
+*2026-12-04*
+
 **Update**
 - Updating the loader no longer fails at GRUB when the loader's first partition is nearly full: GRUB is then replaced in place. The debug logs there stay, so they can still be read in the loader; only booting DSM clears them.
 
