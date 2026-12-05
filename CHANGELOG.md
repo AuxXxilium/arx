@@ -5,7 +5,9 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 ## Next
 
 **Update**
-- An update from the loader page now restarts the computer by itself once it is installed, builds the loader with the new version and starts DSM, as Arc does. Before, it stopped at a Restart now button and then waited in the loader for a build and Start DSM by hand. Takes effect from the update after this one, since the running loader carries out the update.
+- An update started from the loader page now asks before it restarts: once it is installed, Restart now restarts the computer, builds the loader with the new version and starts DSM. Before, the loader came back after the restart and waited for a build and Start DSM by hand. Takes effect from the update after this one, since the running loader carries out the update.
+- An automatic update (Update entry in the boot menu, or the Docker image's automatic update) still restarts by itself, builds the loader with the new version and starts DSM.
+- Fixed: the loader page went blank after its restart message and after Start DSM.
 
 ## 1.1.20
 
