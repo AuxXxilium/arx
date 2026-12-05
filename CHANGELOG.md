@@ -4,6 +4,10 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+## 1.1.20
+
+*2026-12-05*
+
 **SMART**
 - With the smartctl addon, an empty smartctl backup left by an older loader no longer stands in for DSM's smartctl. smartctl now says it is missing instead of silently returning nothing, and DSM's next update backs up DSM's own smartctl again, so SMART readings work once more (addons `26.12.04`).
 
