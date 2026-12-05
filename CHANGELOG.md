@@ -4,6 +4,9 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+**Update**
+- An update from the loader page now restarts the computer by itself once it is installed, builds the loader with the new version and starts DSM, as Arc does. Before, it stopped at a Restart now button and then waited in the loader for a build and Start DSM by hand. Takes effect from the update after this one, since the running loader carries out the update.
+
 ## 1.1.20
 
 *2026-12-05*
