@@ -6,7 +6,7 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 **Network**
 - A network card added or removed no longer changes the MAC addresses the other cards have. A new card gets the next address of your identity (Arc Patch or random), as Arc does; a removed one gives up the last. Before, a random identity got all new addresses.
-- Update & Rebuild and Rebuild Loader in Arc Control now also work when DSM sees a different number of network cards than the loader configuration has. Before, they stopped with "Arx would generate new MAC addresses" and asked for a rebuild in the loader. Needs the Arc Control version after 5.0.52.
+- Update & Rebuild and Rebuild Loader in Arc Control now also work when DSM sees a different number of network cards than the loader configuration has. Before, they stopped with "Arx would generate new MAC addresses" and asked for a rebuild in the loader. Needs Arc Control 5.0.53.
 - DSM is told as many network ports as the computer has at each start, as Arc does: a USB network adapter plugged in or taken out since the last build no longer leaves DSM expecting a different number of ports until you build again. A new port gets its own MAC address.
 
 **Boot menu**
@@ -31,6 +31,12 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 - VMware (vmxnet3), kernel 5.10: the driver's fixes up to Linux 5.10.275. On every platform the receive ring for large packets is bigger (1024): on ESXi with LRO on, "Receive dropped" counted real losses under heavy incoming traffic; in tests it is now 0.
 - Kernel 5.10, from the custom kernels: more USB network adapters (Realtek adapters from D-Link, Trendnet and Dell; more CDC Ethernet, RNDIS, SR9700 and LAN78xx adapters), the Intel 82599 LS network card, the ATTO ExpressSAS H12xx GT, Google's Coral (gasket/apex) instead of the old staging driver, newer PCI IDs for sky2, mvsas, arcmsr and mlx5, and the SMBus, LPSS and power controllers of newer Intel chipsets (Alder Lake to Panther Lake).
 - Kernel 5.10, sensors: the fans of UGREEN and Minisforum boxes with the ITE IT5571 controller, NCT6686D/NCT6687D chips (MSI, ASRock and AMD boards), the Fintek F71858AD, F81966 and F81968, and the TI TMP461.
+
+**Arc Control 5.0.53** (Package Center)
+- Driver Check says when a device has no driver because its module is blacklisted, on the loader's kernel command line (modprobe.blacklist) or in DSM's modprobe.d, instead of "did not load: look in the System Log".
+- Signing in to Arc Control is checked more strictly: a directory (domain/LDAP) account is never taken for a local account of the same name, and the sign-in data no longer passes through the command line of the helper that runs tasks as root.
+- A loader update or rebuild no longer leaves lines in DSM's bash_err.log after it finished.
+- No thin edge around boxes in the light design either: the sidebar's current page, dialogs, tab bars, icons and chart tooltips are set apart by their shadow alone, as in the dark one.
 
 ## 1.1.21
 
