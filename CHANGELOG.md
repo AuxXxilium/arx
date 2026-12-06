@@ -4,6 +4,10 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+## 1.1.22
+
+*2026-12-06*
+
 **Network**
 - A network card added or removed no longer changes the MAC addresses the other cards have. A new card gets the next address of your identity (Arc Patch or random), as Arc does; a removed one gives up the last. Before, a random identity got all new addresses.
 - Update & Rebuild and Rebuild Loader in Arc Control now also work when DSM sees a different number of network cards than the loader configuration has. Before, they stopped with "Arx would generate new MAC addresses" and asked for a rebuild in the loader. Needs Arc Control 5.0.53.
