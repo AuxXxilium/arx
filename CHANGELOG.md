@@ -26,7 +26,7 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 - Debug logs (dbgutils): a computer that stays in DSM's installer mode (junior) now leaves logs on the loader disk after one, two and four minutes, and after five minutes without a network it restarts into Arx config, where Logs can download them.
 
 **Modules**
-- The power button now also works on Intel laptops, mini PCs and tablets with Synology's own kernels: Intel's button devices on every platform, and the chipset's GPIO on every platform whose kernel has GPIO support (all except the broadwell family).
+- The power button now also works on Intel laptops, mini PCs and tablets with Synology's own kernels: Intel's button devices on the platforms with kernel 5.10, and the chipset's GPIO on every platform whose kernel has GPIO support (all except the broadwell family).
 
 ## 1.1.21
 
