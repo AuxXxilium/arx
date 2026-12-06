@@ -18,6 +18,12 @@ What each Arx release brings, the newest first. Arx is released together with Ar
   - All platforms: the kernel's count of processes and user namespaces per user is now fixed completely, with its follow-up fixes. Process limits for users and containers stay correct, and counts are no longer left behind when namespaces go away.
   - r1000nk and v1000nk now match epyc7002: they get Synology's SSD cache module (flashcache), the security fixes for the screen console, user namespaces, file change notifications (fanotify), multicast routing and transparent huge pages. Their AMD graphics drivers stay as before.
   - All platforms: the power button now works on Intel laptops, mini PCs and tablets that report it through the chipset (Modern Standby), through Intel's button devices or through a tablet's button array, and shuts DSM down. On Intel 12th generation and newer only the button devices work: this kernel has no driver for their chipset's GPIO.
+  - All platforms: Marvell AQC113 network cards (atlantic) use Marvell's driver 2.5.12, so they can wake the computer by magic packet (Wake-on-LAN).
+
+**Addons**
+- USB network adapters behind a slow hub or dock (eudev): an adapter that shows up only after the loader has loaded its drivers now gets its driver too. Before, a Realtek adapter on a Legion Go's dock was left without one and DSM had no network.
+- Realtek USB network adapters (eudev): DSM no longer resets them while it starts. Before, every start switched the adapter's mode again; with two adapters their names swapped and one lost its address about a minute after boot.
+- Debug logs (dbgutils): a computer that stays in DSM's installer mode (junior) now leaves logs on the loader disk after one, two and four minutes, and after five minutes without a network it restarts into Arx config, where Logs can download them.
 
 **Modules**
 - The power button now also works on Intel laptops, mini PCs and tablets with Synology's own kernels: Intel's button devices on every platform, and the chipset's GPIO on every platform whose kernel has GPIO support (all except the broadwell family).
