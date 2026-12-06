@@ -4,6 +4,12 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+**Custom kernels**
+- Custom kernel `26.12.06`:
+  - All platforms: Intel 82599 LS network cards (ixgbe) now get a network port. Before, the card was found but stayed without one.
+  - All platforms: the kernel's count of processes and user namespaces per user is now fixed completely, with its follow-up fixes. Process limits for users and containers stay correct, and counts are no longer left behind when namespaces go away.
+  - r1000nk and v1000nk now match epyc7002: they get Synology's SSD cache module (flashcache), the security fixes for the screen console, user namespaces, file change notifications (fanotify), multicast routing and transparent huge pages. Their AMD graphics drivers stay as before.
+
 ## 1.1.21
 
 *2026-12-05*
