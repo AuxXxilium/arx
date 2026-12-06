@@ -8,7 +8,7 @@ A DSM 7.x loader for x86-64, set up from your browser.<br>
 Arc's logic, a small modern system underneath, and nothing to type.
 
 <a href="https://github.com/AuxXxilium/arx/releases/latest"><img alt="Download" src="https://img.shields.io/badge/download-red?style=for-the-badge&label=latest&color=%23FF0000"></a>
-<a href="https://xpenology.tech/documentation"><img alt="Documentation" src="https://img.shields.io/badge/read_first-blue?style=for-the-badge&label=doumentation&color=%230066CC"></a>
+<a href="https://xpenology.tech/documentation"><img alt="Documentation" src="https://img.shields.io/badge/read_first-blue?style=for-the-badge&label=documentation&color=%230066CC"></a>
 <a href="https://discord.auxxxilium.tech"><img alt="Discord" src="https://img.shields.io/badge/discord-5865F2?style=for-the-badge&label=chat&color=%235865F2"></a>
 
 </div>
@@ -20,9 +20,6 @@ Arc's logic, a small modern system underneath, and nothing to type.
 > * **Commercial use is not permitted and strictly forbidden.**
 > * DSM and all parts of it are under copyright / ownership by Synology Inc. Arx ships none of it.
 > * The loader is free and will stay free forever. If you paid a suspicious person for it, I can't help you — I'm not connected to them.
-
-> [!WARNING]
-> Arx is young. So far it has been tested on a small set of hardware and virtual machines only, so expect machines it has not met yet to turn up problems. Use it on a machine you can afford to reinstall, and back up anything on its disks first. I'm not liable for damage or loss of any kind.
 
 ---
 
@@ -68,8 +65,11 @@ Change the password in the account menu at the top right, under **Change passwor
 | Entry | What it does |
 | :-- | :-- |
 | `Arx DSM` | The normal start once the loader is built: starts DSM. If DSM updated itself since the last build, Arx patches the update's own boot files first. If it can't start DSM, Arx stays up and says why. |
+| `Arx DSM reinstall` | Starts DSM's installer, so the same DSM can be installed again over a broken one. Arc Control's restart into reinstall mode lands here. |
+| `Arx DSM recovery` | Starts DSM's installer with a recovery system: DSM's system partition mounted, a root terminal and a file server, to repair a DSM that no longer starts. Arc Control's restart into recovery lands here. |
 | `Arx config` | Opens Arx itself, to change settings, update or build again. |
-| `Arx rebuild` | Builds the loader again, then starts DSM. Appears when Arc Control's *Restart to Rebuild Mode* asks for it. |
+| `Arx rebuild` | Builds the loader again, then starts DSM. Appears when Arc Control's *Restart to Rebuild Mode* asks for it, and after an update. |
+| `Arx update` | Installs the newest Arx release, builds the loader and starts DSM, without opening the loader page. Appears only when asked for: a reboot into update from DSM, or the Docker image with `AUTO_UPDATE=1`. |
 | `Arx config (verbose)` | `Arx config` with all kernel messages, for a start that never reaches the browser page. |
 | `Reboot` / `Power off` | |
 
@@ -138,7 +138,7 @@ Graphics, from arc-custom's kernel:
 
 ## 🐳 Docker
 
-Arx also runs in Docker. The image [`auxxxilium/arx`](https://hub.docker.com/r/auxxxilium/arx) runs the loader and DSM in a QEMU/KVM virtual machine, on a Linux host with KVM. On its first start it downloads the latest Arx release and checks its hash. From then on the loader, its settings and DSM live in your volume, so you can recreate the container without losing anything.
+Arx also runs in Docker. The image [`auxxxilium/arx`](https://hub.docker.com/r/auxxxilium/arx) runs the loader and DSM in a QEMU/KVM virtual machine, on a Linux host with KVM. On its first start it downloads the latest Arx release and checks its hash. From then on the loader, its settings and DSM live in your volume, so you can recreate the container without losing anything. With `AUTO_UPDATE=1` it also installs new Arx releases by itself.
 
 ```sh
 docker run -d --name arx --device /dev/kvm --stop-timeout 130 \
@@ -154,11 +154,13 @@ Open the loader at `http://<host>:7080` and build it, then install DSM at `http:
 
 ## ⬆️ Updates
 
-Arx updates itself. Under **Update**, a running loader finds the latest release, checks it against its hash and replaces its own files — as Arc's updater does. Your settings, password and `p3/users` stay; build the loader again afterwards.
+Arx updates itself. Under **Update**, a running loader finds the latest release, checks it against its hash and replaces its own files, as Arc's updater does. Your settings, password and `p3/users` stay. Once the update is installed, **Restart now** restarts the computer, builds the loader with the new version and starts DSM. Nothing to build by hand.
+
+Without anyone at the page, the **Arx update** boot entry does the same: a reboot into update from DSM, or the Docker image with `AUTO_UPDATE=1`, installs the newest release, builds the loader and starts DSM by itself.
 
 Arx installs DSM 7.4. If DSM updates itself, Arx notices on the next start, patches the update's own boot files and starts DSM. No rebuild and no network needed.
 
-Without internet, download the update zip from the [releases](https://github.com/AuxXxilium/arx/releases/latest) and give it to the same page as a file. Arx checks that it is a zip, that it holds the Arx loader, and that nothing in it lands outside the loader's partitions, before it removes anything.
+Without internet, download the update zip from the [releases](https://github.com/AuxXxilium/arx/releases/latest) and give it to the same page as a file. Arx checks that it is a zip, that it holds the Arx loader, and that nothing in it lands outside the loader's partitions, before it removes anything. Every release also carries `SHA256SUMS`, to check its downloads against.
 
 ---
 
