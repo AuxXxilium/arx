@@ -148,7 +148,7 @@ docker run -d --name arx --device /dev/kvm --stop-timeout 130 \
   auxxxilium/arx
 ```
 
-Open the loader at `http://<host>:7080` and build it, then install DSM at `http://<host>:5000`. Settings, updates, network modes and Docker Compose: [docker.md](https://github.com/AuxXxilium/arc/blob/main/docker.md).
+Open the loader at `http://<host>:7080` and build it, then install DSM at `http://<host>:5000`. Settings, updates, network modes and Docker Compose: [docker.md](docker.md).
 
 ---
 
