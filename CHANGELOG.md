@@ -8,6 +8,9 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 - A network card added or removed no longer changes the MAC addresses the other cards have. A new card gets the next address of your identity (Arc Patch or random), as Arc does; a removed one gives up the last. Before, a random identity got all new addresses.
 - Update & Rebuild and Rebuild Loader in Arc Control now also work when DSM sees a different number of network cards than the loader configuration has. Before, they stopped with "Arx would generate new MAC addresses" and asked for a rebuild in the loader. Needs the Arc Control version after 5.0.52.
 
+**Boot menu**
+- Arx config is now the second entry in the boot menu, right below Arx DSM. Before, it came after reinstall, recovery and rebuild.
+
 **Custom kernels**
 - Custom kernel `26.12.06`:
   - All platforms: Intel 82599 LS network cards (ixgbe) now get a network port. Before, the card was found but stayed without one.
