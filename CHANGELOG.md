@@ -16,6 +16,10 @@ What each Arx release brings, the newest first. Arx is released together with Ar
   - All platforms: Intel 82599 LS network cards (ixgbe) now get a network port. Before, the card was found but stayed without one.
   - All platforms: the kernel's count of processes and user namespaces per user is now fixed completely, with its follow-up fixes. Process limits for users and containers stay correct, and counts are no longer left behind when namespaces go away.
   - r1000nk and v1000nk now match epyc7002: they get Synology's SSD cache module (flashcache), the security fixes for the screen console, user namespaces, file change notifications (fanotify), multicast routing and transparent huge pages. Their AMD graphics drivers stay as before.
+  - All platforms: the power button now works on Intel laptops, mini PCs and tablets that report it through the chipset (Modern Standby), through Intel's button devices or through a tablet's button array, and shuts DSM down. On Intel 12th generation and newer only the button devices work: this kernel has no driver for their chipset's GPIO.
+
+**Modules**
+- The power button now also works on Intel laptops, mini PCs and tablets with Synology's own kernels: Intel's button devices on every platform, and the chipset's GPIO on every platform whose kernel has GPIO support (all except the broadwell family).
 
 ## 1.1.21
 
