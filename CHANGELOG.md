@@ -29,12 +29,6 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 - Realtek USB network adapters (eudev): DSM no longer resets them while it starts. Before, every start switched the adapter's mode again; with two adapters their names swapped and one lost its address about a minute after boot.
 - Debug logs (dbgutils): a computer that stays in DSM's installer mode (junior) now leaves logs on the loader disk after one, two and four minutes, and after five minutes without a network it restarts into Arx config, where Logs can download them.
 
-**Arc Control 5.0.53** (Package Center)
-- Driver Check says when a device has no driver because its module is blacklisted, on the loader's kernel command line (modprobe.blacklist) or in DSM's modprobe.d, instead of "did not load: look in the System Log".
-- Signing in to Arc Control is checked more strictly: a directory (domain/LDAP) account is never taken for a local account of the same name, and the sign-in data no longer passes through the command line of the helper that runs tasks as root.
-- A loader update or rebuild no longer leaves lines in DSM's bash_err.log after it finished.
-- No thin edge around boxes in the light design either: the sidebar's current page, dialogs, tab bars, icons and chart tooltips are set apart by their shadow alone, as in the dark one.
-
 ## 1.1.21
 
 *2026-12-05*
@@ -53,10 +47,6 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 **Custom kernels**
 - Fixed a crash in the sound core: a program that mapped a sound buffer while it was being changed could crash the system. Custom kernel `26.12.04`, on all platforms.
-
-**Arc Control 5.0.50** (Package Center)
-- Disks passed whole to a DSM VM (Proxmox scsi-block) no longer show as asleep: Arc Control shows their temperature and health and checks them for SMART alerts.
-- Upgrading Arc Control, and its Overview and Network pages on 4.4 models with a virtio network card, no longer write errors to DSM's bash_err.log.
 
 ## 1.1.19
 
@@ -482,24 +472,6 @@ Bug fixes and updated dependencies; no separate notes for this release.
 - One file, nothing to install — Windows, macOS (Apple silicon and Intel) and Linux
 - Checks for its own updates
 
-**Arc Control 5.0**
-- **System Health on the Overview.** One card shows whether anything needs attention — temperatures, disks, storage and RAID. A warning can be cleared and only comes back if it gets worse
-- **Storage checks.** "Check all data" reads every file on a volume, shows its progress and can be stopped. Damaged files are listed by name, old errors are shown in amber and only new ones in red, and errors that need nothing done can be cleared
-- **System History:** charts from 1 hour to 30 days, collected in the background
-- **Your own dashboard:** cards can be moved and resized on the Overview, Monitoring and Health & History pages
-- **The widget** lets you choose its rows, shows System Health, fan, disk and NVMe temperatures and the network, and updates itself
-- **Alerts with your own limits.** DSM's notification settings now live here: alerts, their limits, webhook and Discord. Only the update and boot alerts are on by default
-- **Backups:** snapshots of the loader configuration, the encryption key, DSM's config backup and a full image of the loader stick
-- **Driver Check** on the Debug tab shows which hardware has a driver
-- Fewer false alarms: a disk is only reported as failing when it fails its own self-check, and messages from DSM's start no longer count as disk errors
-- Disks stay asleep while Arc Control is open, and Standby is shown correctly
-- The GPU card shows the real clock speed, and Standby while an Intel GPU sleeps
-- Sign in with SSO and with directory (domain/LDAP) administrators
-- A read-only monitoring API, with an example for ioBroker
-- Loader updates show their release notes properly, the progress bar only moves forward, and Arx's Update & Rebuild no longer says "Finish" before the rebuild is done
-- Click a disk's name to see its UUID. The M.2 preview in Storage Manager is no longer blocked by ad blockers
-- A new glass look, plain language everywhere and more help
-
 **Arc Utils**
 - App Installer 1.6.10: fix for Surveillance Station 9.3.0, MailPlus Server 4.0.1 added, Active Backup for Business 3.2.2
 - The benchmark script recognises Arx
@@ -686,24 +658,6 @@ Bug fixes and updated dependencies; no separate notes for this release.
 - **Flash** writes Arc or Arx to a USB stick. **Update** puts a newer release on an existing loader stick and keeps its settings, the DSM partition and your files
 - One file, nothing to install — Windows, macOS (Apple silicon and Intel) and Linux
 - Checks for its own updates
-
-**Arc Control 5.0**
-- **System Health on the Overview.** One card shows whether anything needs attention — temperatures, disks, storage and RAID. A warning can be cleared and only comes back if it gets worse
-- **Storage checks.** "Check all data" reads every file on a volume, shows its progress and can be stopped. Damaged files are listed by name, old errors are shown in amber and only new ones in red, and errors that need nothing done can be cleared
-- **System History:** charts from 1 hour to 30 days, collected in the background
-- **Your own dashboard:** cards can be moved and resized on the Overview, Monitoring and Health & History pages
-- **The widget** lets you choose its rows, shows System Health, fan, disk and NVMe temperatures and the network, and updates itself
-- **Alerts with your own limits.** DSM's notification settings now live here: alerts, their limits, webhook and Discord. Only the update and boot alerts are on by default
-- **Backups:** snapshots of the loader configuration, the encryption key, DSM's config backup and a full image of the loader stick
-- **Driver Check** on the Debug tab shows which hardware has a driver
-- Fewer false alarms: a disk is only reported as failing when it fails its own self-check, and messages from DSM's start no longer count as disk errors
-- Disks stay asleep while Arc Control is open, and Standby is shown correctly
-- The GPU card shows the real clock speed, and Standby while an Intel GPU sleeps
-- Sign in with SSO and with directory (domain/LDAP) administrators
-- A read-only monitoring API, with an example for ioBroker
-- Loader updates show their release notes properly, the progress bar only moves forward, and Arx's Update & Rebuild no longer says "Finish" before the rebuild is done
-- Click a disk's name to see its UUID. The M.2 preview in Storage Manager is no longer blocked by ad blockers
-- A new glass look, plain language everywhere and more help
 
 **Arc Utils**
 - App Installer 1.6.10: fix for Surveillance Station 9.3.0, MailPlus Server 4.0.1 added, Active Backup for Business 3.2.2
@@ -892,24 +846,6 @@ Bug fixes and updated dependencies; no separate notes for this release.
 - One file, nothing to install — Windows, macOS (Apple silicon and Intel) and Linux
 - Checks for its own updates
 
-**Arc Control 5.0**
-- **System Health on the Overview.** One card shows whether anything needs attention — temperatures, disks, storage and RAID. A warning can be cleared and only comes back if it gets worse
-- **Storage checks.** "Check all data" reads every file on a volume, shows its progress and can be stopped. Damaged files are listed by name, old errors are shown in amber and only new ones in red, and errors that need nothing done can be cleared
-- **System History:** charts from 1 hour to 30 days, collected in the background
-- **Your own dashboard:** cards can be moved and resized on the Overview, Monitoring and Health & History pages
-- **The widget** lets you choose its rows, shows System Health, fan, disk and NVMe temperatures and the network, and updates itself
-- **Alerts with your own limits.** DSM's notification settings now live here: alerts, their limits, webhook and Discord. Only the update and boot alerts are on by default
-- **Backups:** snapshots of the loader configuration, the encryption key, DSM's config backup and a full image of the loader stick
-- **Driver Check** on the Debug tab shows which hardware has a driver
-- Fewer false alarms: a disk is only reported as failing when it fails its own self-check, and messages from DSM's start no longer count as disk errors
-- Disks stay asleep while Arc Control is open, and Standby is shown correctly
-- The GPU card shows the real clock speed, and Standby while an Intel GPU sleeps
-- Sign in with SSO and with directory (domain/LDAP) administrators
-- A read-only monitoring API, with an example for ioBroker
-- Loader updates show their release notes properly, the progress bar only moves forward, and Arx's Update & Rebuild no longer says "Finish" before the rebuild is done
-- Click a disk's name to see its UUID. The M.2 preview in Storage Manager is no longer blocked by ad blockers
-- A new glass look, plain language everywhere and more help
-
 **Arc Utils**
 - App Installer 1.6.10: fix for Surveillance Station 9.3.0, MailPlus Server 4.0.1 added, Active Backup for Business 3.2.2
 - The benchmark script recognises Arx
@@ -1082,9 +1018,6 @@ Bug fixes and updated dependencies; no separate notes for this release.
 - **Flash** writes Arc or Arx to a USB stick. **Update** puts a newer release on an existing loader stick and keeps its settings, the DSM partition and your files
 - One file, nothing to install — Windows, macOS (Apple silicon and Intel) and Linux
 - Checks for its own updates
-
-**Arc Control 5.0**
-- DSM's notification settings now live here: alerts, their limits, webhook and Discord
 
 **Arc Utils**
 - App Installer 1.6.9: fix for Surveillance Station 9.3.0, MailPlus Server 4.0.1 added
