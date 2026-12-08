@@ -8,6 +8,9 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 - Custom kernel `26.12.07`:
   - All platforms: the kernel log no longer fills with "BUG: sleeping function called from invalid context" from IPv6 (igmp6_send). With IPv6 on, for example Docker with IPv6 or AdGuard Home, the kernel sends multicast reports from a timer, and since custom kernel `26.11.28` it asked for memory there in a way that may wait. Under memory pressure that could also stall the system. Thanks to the user who found and reported it.
 
+**Loader**
+- Update Dependencies checks the downloaded firmware archive before it replaces the one on the loader disk, and writes it to the disk completely before it finishes. If the archive on the loader disk is damaged (for example by a failing USB stick), "Patch the ramdisk" now says how to fix it: run Update Dependencies, or write the loader to the stick again.
+
 ## 1.1.22
 
 *2026-12-06*
