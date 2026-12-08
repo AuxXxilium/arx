@@ -4,6 +4,10 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+## 1.1.23
+
+*2026-12-08*
+
 **Custom kernels**
 - Custom kernel `26.12.08`:
   - Intel Meteor Lake and Arrow Lake graphics: the graphics driver now applies the same three firmware (GuC) and render workarounds for these chips as newer Linux kernels do.
