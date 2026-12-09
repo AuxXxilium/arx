@@ -4,6 +4,10 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+## 1.1.24
+
+*2026-12-09*
+
 **Addons**
 - Addons `26.12.09`, misc: package sources you add in Package Center stay after a reboot. The addon wrote its own list of sources at every boot and so removed the ones you added; it now only adds its three sources (xpenology, SynoCommunity, imnks) when they are missing. Thanks to the user who reported it.
 
