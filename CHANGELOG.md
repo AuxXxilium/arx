@@ -9,6 +9,26 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 - Addons `26.12.09`, ledcontrol: the LEDs of more UGREEN models work. The addon now talks to the LED controllers the way UGREEN's own drivers do, so the models whose controller takes the other command format (DXP2800 V1.2, DXP6800, DXP6800S, DXP4800 GT, iDX6011, iDX6012, iDX6011 Pro) get their LEDs, as do the DXP2800 GT, the DH2600 and the power LED of the DXP480T Plus. On the iDX6011 Pro the second network LED shows the network too. Yellow is now UGREEN's orange. Not tried on a UGREEN box yet: tell us how it looks on yours.
 - Addons `26.12.09`, vmtools: on Proxmox with the QEMU guest agent turned on, Shutdown and Reboot of the VM work again. DSM ended the agent's shutdown with an error although it shut down, so Proxmox stopped with "VM quit/powerdown failed" and a Reboot left the VM switched off. The agent now hands the shutdown or reboot to DSM and answers at once. Tested in QEMU with DSM 7.4.1.
 - Addons `26.12.09`, acpid: the power button (and Shutdown in Proxmox or another hypervisor) also works while DSM is not installed yet. Before, the installer ignored it and the VM had to be switched off by force.
+- Addons `26.12.12`, eudev: Intel graphics that only the newer xe driver runs (Core Ultra 200V "Lunar Lake", Core Ultra 300 "Panther Lake" and "Wildcat Lake", the Arc B-series) work through the loader. eudev removed xe together with the graphics core and MEI modules it needs, so these GPUs had no driver in DSM even with the custom kernel. Tested on a Core 3 304 (Wildcat Lake).
+- Addons `26.12.10`, beep: the loader beeps once at boot again. A BeepOnBoot task left by older versions beeped a second time; the addon removes it.
+
+**Modules**
+- Modules `26.12.12`:
+  - Official kernels: graphics as in `26.12.08` (Intel up to Arrow Lake and the Arc A-series with i915, AMD up to RDNA 3 with amdgpu). On geminilakenk, amdgpu now loads beside i915; before, it was built against DSM's older graphics core and could not load.
+  - bochs-drm, virtio-gpu, virtio_dma_buf, udl, arcpgu and drm_vram_helper are no longer in any module pack.
+  - Firmware: 93 amdgpu files (RDNA 3, 3.5 and 4), the display firmware of Wildcat Lake and the GuC, HuC and GSC files of xe.
+
+**Custom kernels**
+- Custom kernel `26.12.13`:
+  - Graphics: i915, xe and amdgpu now run on one graphics core from Linux 6.18. New are Intel Core Ultra 200V (Lunar Lake), Core Ultra 300 (Panther Lake, Wildcat Lake) and the Arc B-series on xe, and AMD's RDNA 4 (Radeon RX 9000) and RDNA 3.5 (Radeon 800M of the Ryzen AI 300) on amdgpu, for video and compute without display output. On AMD's Phoenix (for example the Z1), video encoding works; with the older graphics core it reset the GPU. These GPUs need the custom kernel; the official kernel keeps the graphics of the modules above. Tested on Wildcat Lake, Raptor Lake, Kaby Lake and Phoenix.
+
+**Loader**
+- DSM needs less CPU. The loader's own kernel turned on CPU protections (against Spectre-type attacks) that stayed on in DSM after the handover, although DSM's kernel is built to run without them: every program in DSM ran slower. How much depends on the CPU; older Intel CPUs and VMs suffer most. The loader no longer turns them on, so DSM starts with the CPU as the firmware handed it over and runs with the settings of its own kernel.
+- New Tweak "CPU protection for DSM", off by default. It keeps the processor's Spectre v2 protection (IBRS) switched on when DSM starts, which DSM itself cannot do: its kernel ignores `spectre_v2=`. Safer if you run Docker, VMs or apps you do not trust in DSM; it costs some speed (system calls about 30% slower). Changing it needs a rebuild of the loader, which writes both the loader's own start line and DSM's (`mitigations=auto`); right before DSM starts the loader also sets the processor's IBRS to match, so the first start after a change is already right without a restart.
+- Intel graphics on the xe driver: Core Ultra 200V (Lunar Lake), Core Ultra 300 (Panther Lake, Wildcat Lake) and the Arc B-series. A GPU counts as supported only where the platform's custom kernel has a driver for it; the platform card names the graphics each kernel supports. These iGPUs no longer get `intel_iommu=igfx_off`, which they cannot run with.
+- The status pills of a card sit on the right of its title, as in Arc Control.
+- The handover screen is shorter and readable from across the room: it says that DSM is starting and where to open it.
+- The sidebar: the selected entry's icon keeps its colour.
 
 ## 1.1.24
 
