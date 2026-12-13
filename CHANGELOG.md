@@ -4,6 +4,10 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+## 2.0.1
+
+*2026-12-13*
+
 - Custom kernel `26.12.13`, updated: Intel graphics on the xe driver (Core Ultra 200V, Core Ultra 300, the Arc B-series, and now Core Ultra 100/200) no longer fill the screen with colourful noise once DSM loads xe. The picture the BIOS left on screen kept reading from memory that xe then used for itself; xe now switches it off. If your loader already has `26.12.13`, choose Custom Kernel under Update dependencies even though it shows the same version, then build the loader again. Tested on a Core 3 304 (Wildcat Lake).
 - A build is now on the loader disk before it says it is done. Switching a VM off hard right after a build could lose it, so the next start found no DSM boot files to start.
 - Intel Core Ultra 100/200 graphics (Meteor Lake, Arrow Lake) now use the xe driver on the custom kernel, which makes hardware transcoding work there: with i915 the GPU did not start ("iHD_drv_video.so init failed"). Arx also leaves the IOMMU on for these GPUs, as GPU Passthrough does and as for Lunar, Panther and Wildcat Lake, because their firmware cannot load without it. Needs the custom kernel release that comes with this loader. Not tested on a Meteor Lake or Arrow Lake machine yet: please post a benchmark if you have one. The "iGPU Fix" tweak is no longer shown on these machines: it is for the i915 driver and does nothing with xe. If it was on, the loader no longer applies it.
