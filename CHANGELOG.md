@@ -4,6 +4,7 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+- A damaged `loader.json` no longer costs your settings. Switching a VM off hard (or a power cut) shortly after the loader saved its settings could leave the file empty; Arx then started with new settings and replaced the damaged file at its next save, your serial with it. The loader now saves the file so that a power cut leaves the old or the new settings, never an empty file, and keeps a copy of the last good one, `loader.json.good`. If the file is damaged anyway, the loader puts it aside as `loader.json.broken-<date>`, takes your settings from the copy and tells you once in the web interface. Without a copy it starts with new settings and you choose your model again; DSM and your data stay as they are.
 - Model page: the platform card on the right no longer cuts off long values (Intel and AMD graphics) at its edge.
 
 ## 2.0.0
