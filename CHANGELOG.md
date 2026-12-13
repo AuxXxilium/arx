@@ -4,6 +4,8 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+- Setting a static address on the loader's screen (2) works, and a static address that does not come up no longer leaves the loader unreachable. Before, the console could not reach the loader to set the address at all ("could not reach arx-boot" after 15 s), and an address set in the web interface that another device already used was dropped without a word: the network card was left without any address. Now the console lists the network cards with their link and address and offers the one with a link, takes an address with or without its prefix (without one it says it uses /24), refuses anything that is not an address and asks again, and waits to say whether the address came up. One that does not come up on a card with a link is taken back, and the card asks for its address by DHCP again; one on a card without a cable stays set and comes up once a cable is in. The screen only shows addresses the loader really has, and says when a static address is set but not up. The web interface's Network page follows the change the same way and tells you where to reconnect. Leave the address blank to go back to DHCP. A saved static address that does not come up when the loader starts is used again at the next start; until then that card uses DHCP. Tested on a Core 3 304.
+- Model page: the graphics mark's tooltip says in plain words whether your Intel graphics work in DSM, without driver names.
 ## 2.0.1
 
 *2026-12-13*
