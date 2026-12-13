@@ -4,6 +4,10 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+## 2.0.0
+
+*2026-12-13*
+
 > **Please write the new boot image instead of updating.** Arx 2.0.0 is a major release. Replace the boot image (VM) or flash your USB stick again with `arx-2.0.0.img.zip`, then set up the loader once more. Save your configuration first: a backup in Arc Control, or `loader.json` from the first partition of the old stick. Your DSM, its settings and your data stay as they are. Changing between Arc and Arx also needs the other loader's boot image: an update of one cannot turn it into the other.
 
 **Addons**
