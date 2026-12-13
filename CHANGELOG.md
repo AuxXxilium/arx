@@ -4,6 +4,8 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+- Model page: the platform card on the right no longer cuts off long values (Intel and AMD graphics) at its edge.
+
 ## 2.0.0
 
 *2026-12-13*
