@@ -4,6 +4,8 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+- System Info: the page reads the loader again each time you open it, so it and the text you copy or download no longer say "not configured" or "not built" from an earlier visit after you built the loader or changed a setting. The kernel line now says the custom kernel Arx uses, "legacy (custom)". Tested with unit tests only.
+
 ## 2.0.2
 
 *2026-12-14*
