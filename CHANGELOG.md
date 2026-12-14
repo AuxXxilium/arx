@@ -6,6 +6,7 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 - System Info: the page reads the loader again each time you open it, so it and the text you copy or download no longer say "not configured" or "not built" from an earlier visit after you built the loader or changed a setting. The kernel line now says the custom kernel Arx uses, "legacy (custom)". Tested with unit tests only.
 - System Info: a new Loader disk line at the top of Storage, in the page and in the text you copy or download, says which disk the loader started from: its name, how it is attached (SATA, SAS, SCSI, NVMe, USB, virtio or MMC) and to which controller, its size and model, and for a USB stick its USB ID. The disk is still left out of the controller list and the disk count, which show what DSM gets. It says "not found" when the loader cannot tell, for example when it runs from memory. Tested with unit tests only.
+- The loader now closes its partitions properly before it starts DSM, restarts or powers off. Before, DSM reported "Volume was not properly unmounted" for the loader's first partition (synoboot1) on every start, and some UEFI firmware handles a partition left like that badly. The screen shown while DSM starts also no longer says it goes blank: DSM does not use the screen, so it keeps showing where to open DSM. Tested in a VM with DSM 7.4.1 (SA6400).
 
 ## 2.0.2
 
