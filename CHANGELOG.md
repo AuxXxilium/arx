@@ -4,6 +4,8 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+- CPU frequency scaling: on Intel CPUs with Speed Shift (HWP, 6th generation and newer), the custom kernel lets the processor choose its own speed again, as before custom kernel `26.12.14`. That uses clearly less power under load, and Energy Performance Preference in Arc Control steers it. The CPU frequency scaling setting (advanced mode, Optional extras) now offers HWP as a choice and as the default on these CPUs. Choosing schedutil, performance or powersave switches HWP off, and the chosen governor sets the speed again. Arc Control can switch HWP off and on as well. A change applies at the next start of DSM: the loader no longer stops to be built again for it. DSM also no longer logs "Write to unrecognized MSR 0x774 ... Please report to x86@kernel.org" when Arc Control sets the energy preference. Needs the next custom kernel release.
+
 ## 2.0.4
 
 *2026-12-15*
