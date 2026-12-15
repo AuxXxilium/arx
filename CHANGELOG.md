@@ -4,6 +4,9 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+- Onboard Realtek network ports with DASH remote management (found in business PCs such as the HP EliteDesk 705 G4) now get a link in DSM. The loader had a link on them, DSM had none: the loader's driver left the chip in a state DSM's driver did not recover from. The loader now takes these ports from their driver and resets them before it starts DSM, and addons `26.12.15` reset them once more in DSM before the driver starts. If a port offers no reset, that step is skipped and the boot log says so. Every other network card, other Realtek cards included, works as before. Tested with unit tests against the HP's hardware list and with VM starts; not yet tested on such a port.
+- CPU frequency scaling: where the processor chooses its own speed (HWP), the addon no longer sets a processor speed setting that would have no effect, and the log says why. Needs addons `26.12.15`. Tested by build only.
+
 ## 2.0.3
 
 *2026-12-15*
