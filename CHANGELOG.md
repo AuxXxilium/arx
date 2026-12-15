@@ -8,35 +8,35 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 *2026-12-15*
 
-- Onboard Realtek network ports with DASH remote management (found in business PCs such as the HP EliteDesk 705 G4) now get a link in DSM. The loader had a link on them, DSM had none: the loader's driver left the chip in a state DSM's driver did not recover from. The loader now takes these ports from their driver and resets them before it starts DSM, and addons `26.12.15` reset them once more in DSM before the driver starts. If a port offers no reset, that step is skipped and the boot log says so. Every other network card, other Realtek cards included, works as before. Tested with unit tests against the HP's hardware list and with VM starts; not yet tested on such a port.
-- CPU frequency scaling: where the processor chooses its own speed (HWP), the addon no longer sets a processor speed setting that would have no effect, and the log says why. Needs addons `26.12.15`. Tested by build only.
+- Onboard Realtek network ports with DASH remote management (found in business PCs such as the HP EliteDesk 705 G4) now get a link in DSM. The loader had a link on them, DSM had none: the loader's driver left the chip in a state DSM's driver did not recover from. The loader now takes these ports from their driver and resets them before it starts DSM, and addons `26.12.15` reset them once more in DSM before the driver starts. If a port offers no reset, that step is skipped and the boot log says so. Every other network card, other Realtek cards included, works as before.
+- CPU frequency scaling: where the processor chooses its own speed (HWP), the addon no longer sets a processor speed setting that would have no effect, and the log says why. Needs addons `26.12.15`.
 
 ## 2.0.3
 
 *2026-12-15*
 
-- System Info: the page reads the loader again each time you open it, so it and the text you copy or download no longer say "not configured" or "not built" from an earlier visit after you built the loader or changed a setting. The kernel line now says the custom kernel Arx uses, "legacy (custom)". Tested with unit tests only.
-- System Info: a new Loader disk line at the top of Storage, in the page and in the text you copy or download, says which disk the loader started from: its name, how it is attached (SATA, SAS, SCSI, NVMe, USB, virtio or MMC) and to which controller, its size and model, and for a USB stick its USB ID. The disk is still left out of the controller list and the disk count, which show what DSM gets. It says "not found" when the loader cannot tell, for example when it runs from memory. Tested with unit tests only.
-- The loader now closes its partitions properly before it starts DSM, restarts or powers off. Before, DSM reported "Volume was not properly unmounted" for the loader's first partition (synoboot1) on every start, and some UEFI firmware handles a partition left like that badly. The screen shown while DSM starts also no longer says it goes blank: DSM does not use the screen, so it keeps showing where to open DSM. Tested in a VM with DSM 7.4.1 (SA6400).
-- AMD graphics: Southern and Sea Islands cards (GCN 1 and 2, for example the Radeon HD 7000 and R9 200 series and the FirePro D700 of the Mac Pro 2013) are shown as supported with the custom kernel, whose drivers include them from `26.12.14` on. With older drivers Arx says they need newer drivers instead of calling them too old. Tested with unit tests only.
-- CPU frequency scaling: on computers whose CPUs share one scaling policy (for example the Mac Pro 2013), DSM's start no longer logs a series of kernel warnings (freq_qos_remove_request, "Failed to add freq constraint"), and the CPU's thermal limits work again after the start. Needs custom kernel `26.12.14` and addons `26.12.14`. Tested by build only.
-- Model page: the graphics tag is now one tag per maker this computer has (iGPU, or Intel GPU for an Arc B card alone, AMD GPU, NVIDIA), each saying in its own words why it is green or red. An NVIDIA card is green with a + for the NVIDIA driver package (GTX 600 to RTX 50). The Hybrid CPU tag's explanation is now in your language too. Tested with unit tests and a headless render with mocked hardware.
-- Custom kernel `26.12.14`: the processor speed setting works again on Intel CPUs from the 6th generation (Skylake) on that are not hybrid. The custom kernel let the processor choose its speed itself (HWP) on every Intel CPU that can, and then powersave, schedutil and performance all ran at the same speed. Now the processor chooses itself only on hybrid CPUs (performance and efficiency cores), on Alder Lake-N, where the base clock is below a third of the maximum, and where the BIOS lists no speed steps (for example with SpeedStep switched off); everywhere else DSM's acpi-cpufreq sets the speed. Tested on an i7-7700: powersave about 900 MHz idle and 1100 MHz under full load, performance up to 4000 MHz (before, every setting ran at 3900 MHz under load). On a Core 3 304 and an i5-14400 (hybrid) the processor still chooses itself, as before.
+- System Info: the page reads the loader again each time you open it, so it and the text you copy or download no longer say "not configured" or "not built" from an earlier visit after you built the loader or changed a setting. The kernel line now says the custom kernel Arx uses, "legacy (custom)".
+- System Info: a new Loader disk line at the top of Storage, in the page and in the text you copy or download, says which disk the loader started from: its name, how it is attached (SATA, SAS, SCSI, NVMe, USB, virtio or MMC) and to which controller, its size and model, and for a USB stick its USB ID. The disk is still left out of the controller list and the disk count, which show what DSM gets. It says "not found" when the loader cannot tell, for example when it runs from memory.
+- The loader now closes its partitions properly before it starts DSM, restarts or powers off. Before, DSM reported "Volume was not properly unmounted" for the loader's first partition (synoboot1) on every start, and some UEFI firmware handles a partition left like that badly. The screen shown while DSM starts also no longer says it goes blank: DSM does not use the screen, so it keeps showing where to open DSM.
+- AMD graphics: Southern and Sea Islands cards (GCN 1 and 2, for example the Radeon HD 7000 and R9 200 series and the FirePro D700 of the Mac Pro 2013) are shown as supported with the custom kernel, whose drivers include them from `26.12.14` on. With older drivers Arx says they need newer drivers instead of calling them too old.
+- CPU frequency scaling: on computers whose CPUs share one scaling policy (for example the Mac Pro 2013), DSM's start no longer logs a series of kernel warnings (freq_qos_remove_request, "Failed to add freq constraint"), and the CPU's thermal limits work again after the start. Needs custom kernel `26.12.14` and addons `26.12.14`.
+- Model page: the graphics tag is now one tag per maker this computer has (iGPU, or Intel GPU for an Arc B card alone, AMD GPU, NVIDIA), each saying in its own words why it is green or red. An NVIDIA card is green with a + for the NVIDIA driver package (GTX 600 to RTX 50). The Hybrid CPU tag's explanation is now in your language too.
+- Custom kernel `26.12.14`: the processor speed setting works again on Intel CPUs from the 6th generation (Skylake) on that are not hybrid. The custom kernel let the processor choose its speed itself (HWP) on every Intel CPU that can, and then powersave, schedutil and performance all ran at the same speed. Now the processor chooses itself only on hybrid CPUs (performance and efficiency cores), on Alder Lake-N, where the base clock is below a third of the maximum, and where the BIOS lists no speed steps (for example with SpeedStep switched off); everywhere else DSM's acpi-cpufreq sets the speed.
 
 ## 2.0.2
 
 *2026-12-14*
 
-- Setting a static address on the loader's screen (2) works, and a static address that does not come up no longer leaves the loader unreachable. Before, the console could not reach the loader to set the address at all ("could not reach arx-boot" after 15 s), and an address set in the web interface that another device already used was dropped without a word: the network card was left without any address. Now the console lists the network cards with their link and address and offers the one with a link, takes an address with or without its prefix (without one it says it uses /24), refuses anything that is not an address and asks again, and waits to say whether the address came up. One that does not come up on a card with a link is taken back, and the card asks for its address by DHCP again; one on a card without a cable stays set and comes up once a cable is in. The screen only shows addresses the loader really has, and says when a static address is set but not up. The web interface's Network page follows the change the same way and tells you where to reconnect. Leave the address blank to go back to DHCP. A saved static address that does not come up when the loader starts is used again at the next start; until then that card uses DHCP. Tested on a Core 3 304.
+- Setting a static address on the loader's screen (2) works, and a static address that does not come up no longer leaves the loader unreachable. Before, the console could not reach the loader to set the address at all ("could not reach arx-boot" after 15 s), and an address set in the web interface that another device already used was dropped without a word: the network card was left without any address. Now the console lists the network cards with their link and address and offers the one with a link, takes an address with or without its prefix (without one it says it uses /24), refuses anything that is not an address and asks again, and waits to say whether the address came up. One that does not come up on a card with a link is taken back, and the card asks for its address by DHCP again; one on a card without a cable stays set and comes up once a cable is in. The screen only shows addresses the loader really has, and says when a static address is set but not up. The web interface's Network page follows the change the same way and tells you where to reconnect. Leave the address blank to go back to DHCP. A saved static address that does not come up when the loader starts is used again at the next start; until then that card uses DHCP.
 - Model page: the graphics mark's tooltip says in plain words whether your Intel graphics work in DSM, without driver names.
 
 ## 2.0.1
 
 *2026-12-13*
 
-- Custom kernel `26.12.13`, updated: Intel graphics on the xe driver (Core Ultra 200V, Core Ultra 300, the Arc B-series, and now Core Ultra 100/200) no longer fill the screen with colourful noise once DSM loads xe. The picture the BIOS left on screen kept reading from memory that xe then used for itself; xe now switches it off. If your loader already has `26.12.13`, choose Custom Kernel under Update dependencies even though it shows the same version, then build the loader again. Tested on a Core 3 304 (Wildcat Lake).
+- Custom kernel `26.12.13`, updated: Intel graphics on the xe driver (Core Ultra 200V, Core Ultra 300, the Arc B-series, and now Core Ultra 100/200) no longer fill the screen with colourful noise once DSM loads xe. The picture the BIOS left on screen kept reading from memory that xe then used for itself; xe now switches it off. If your loader already has `26.12.13`, choose Custom Kernel under Update dependencies even though it shows the same version, then build the loader again.
 - A build is now on the loader disk before it says it is done. Switching a VM off hard right after a build could lose it, so the next start found no DSM boot files to start.
-- Intel Core Ultra 100/200 graphics (Meteor Lake, Arrow Lake) now use the xe driver on the custom kernel, which makes hardware transcoding work there: with i915 the GPU did not start ("iHD_drv_video.so init failed"). Arx also leaves the IOMMU on for these GPUs, as GPU Passthrough does and as for Lunar, Panther and Wildcat Lake, because their firmware cannot load without it. Needs the custom kernel release that comes with this loader. Not tested on a Meteor Lake or Arrow Lake machine yet: please post a benchmark if you have one. The "iGPU Fix" tweak is no longer shown on these machines: it is for the i915 driver and does nothing with xe. If it was on, the loader no longer applies it.
+- Intel Core Ultra 100/200 graphics (Meteor Lake, Arrow Lake) now use the xe driver on the custom kernel, which makes hardware transcoding work there: with i915 the GPU did not start ("iHD_drv_video.so init failed"). Arx also leaves the IOMMU on for these GPUs, as GPU Passthrough does and as for Lunar, Panther and Wildcat Lake, because their firmware cannot load without it. Needs the custom kernel release that comes with this loader. The "iGPU Fix" tweak is no longer shown on these machines: it is for the i915 driver and does nothing with xe. If it was on, the loader no longer applies it.
 - A damaged `loader.json` no longer costs your settings. Switching a VM off hard (or a power cut) shortly after the loader saved its settings could leave the file empty; Arx then started with new settings and replaced the damaged file at its next save, your serial with it. The loader now saves the file so that a power cut leaves the old or the new settings, never an empty file, and keeps a copy of the last good one, `loader.json.good`. If the file is damaged anyway, the loader puts it aside as `loader.json.broken-<date>`, takes your settings from the copy and tells you once in the web interface. Without a copy it starts with new settings and you choose your model again; DSM and your data stay as they are.
 - Model page: the platform card on the right no longer cuts off long values (Intel and AMD graphics) at its edge.
 
@@ -48,10 +48,10 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 **Addons**
 - Addons `26.12.09`, misc: the imnks package source is gone. It closed on 2026-10-31, so Package Center could no longer reach it; the addon no longer adds it and takes it out of your package sources where it is still listed. Sources you added yourself stay.
-- Addons `26.12.09`, ledcontrol: the LEDs of more UGREEN models work. The addon now talks to the LED controllers the way UGREEN's own drivers do, so the models whose controller takes the other command format (DXP2800 V1.2, DXP6800, DXP6800S, DXP4800 GT, iDX6011, iDX6012, iDX6011 Pro) get their LEDs, as do the DXP2800 GT, the DH2600 and the power LED of the DXP480T Plus. On the iDX6011 Pro the second network LED shows the network too. Yellow is now UGREEN's orange. Not tried on a UGREEN box yet: tell us how it looks on yours.
-- Addons `26.12.09`, vmtools: on Proxmox with the QEMU guest agent turned on, Shutdown and Reboot of the VM work again. DSM ended the agent's shutdown with an error although it shut down, so Proxmox stopped with "VM quit/powerdown failed" and a Reboot left the VM switched off. The agent now hands the shutdown or reboot to DSM and answers at once. Tested in QEMU with DSM 7.4.1.
+- Addons `26.12.09`, ledcontrol: the LEDs of more UGREEN models work. The addon now talks to the LED controllers the way UGREEN's own drivers do, so the models whose controller takes the other command format (DXP2800 V1.2, DXP6800, DXP6800S, DXP4800 GT, iDX6011, iDX6012, iDX6011 Pro) get their LEDs, as do the DXP2800 GT, the DH2600 and the power LED of the DXP480T Plus. On the iDX6011 Pro the second network LED shows the network too. Yellow is now UGREEN's orange.
+- Addons `26.12.09`, vmtools: on Proxmox with the QEMU guest agent turned on, Shutdown and Reboot of the VM work again. DSM ended the agent's shutdown with an error although it shut down, so Proxmox stopped with "VM quit/powerdown failed" and a Reboot left the VM switched off. The agent now hands the shutdown or reboot to DSM and answers at once.
 - Addons `26.12.09`, acpid: the power button (and Shutdown in Proxmox or another hypervisor) also works while DSM is not installed yet. Before, the installer ignored it and the VM had to be switched off by force.
-- Addons `26.12.12`, eudev: Intel graphics that only the newer xe driver runs (Core Ultra 200V "Lunar Lake", Core Ultra 300 "Panther Lake" and "Wildcat Lake", the Arc B-series) work through the loader. eudev removed xe together with the graphics core and MEI modules it needs, so these GPUs had no driver in DSM even with the custom kernel. Tested on a Core 3 304 (Wildcat Lake).
+- Addons `26.12.12`, eudev: Intel graphics that only the newer xe driver runs (Core Ultra 200V "Lunar Lake", Core Ultra 300 "Panther Lake" and "Wildcat Lake", the Arc B-series) work through the loader. eudev removed xe together with the graphics core and MEI modules it needs, so these GPUs had no driver in DSM even with the custom kernel.
 - Addons `26.12.10`, beep: the loader beeps once at boot again. A BeepOnBoot task left by older versions beeped a second time; the addon removes it.
 
 **Modules**
@@ -62,7 +62,7 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 **Custom kernels**
 - Custom kernel `26.12.13`:
-  - Graphics: i915, xe and amdgpu now run on one graphics core from Linux 6.18. New are Intel Core Ultra 200V (Lunar Lake), Core Ultra 300 (Panther Lake, Wildcat Lake) and the Arc B-series on xe, and AMD's RDNA 4 (Radeon RX 9000) and RDNA 3.5 (Radeon 800M of the Ryzen AI 300) on amdgpu, for video and compute without display output. On AMD's Phoenix (for example the Z1), video encoding works; with the older graphics core it reset the GPU. These GPUs need the custom kernel; the official kernel keeps the graphics of the modules above. Tested on Wildcat Lake, Raptor Lake, Kaby Lake and Phoenix.
+  - Graphics: i915, xe and amdgpu now run on one graphics core from Linux 6.18. New are Intel Core Ultra 200V (Lunar Lake), Core Ultra 300 (Panther Lake, Wildcat Lake) and the Arc B-series on xe, and AMD's RDNA 4 (Radeon RX 9000) and RDNA 3.5 (Radeon 800M of the Ryzen AI 300) on amdgpu, for video and compute without display output. On AMD's Phoenix (for example the Z1), video encoding works; with the older graphics core it reset the GPU. These GPUs need the custom kernel; the official kernel keeps the graphics of the modules above.
 
 **Loader**
 - DSM needs less CPU. The loader's own kernel turned on CPU protections (against Spectre-type attacks) that stayed on in DSM after the handover, although DSM's kernel is built to run without them: every program in DSM ran slower. How much depends on the CPU; older Intel CPUs and VMs suffer most. The loader no longer turns them on, so DSM starts with the CPU as the firmware handed it over and runs with the settings of its own kernel.
@@ -265,7 +265,7 @@ What each Arx release brings, the newest first. Arx is released together with Ar
   - **NVMe only**: DSM's dual pool, needs NVMe drives with namespace management.
 - Arc asks for the mode right after the DSM version and shows it in System Info (menu and web UI). Arx has it on the Model step.
 - The custom kernel runs on the PAS7700 too. Choose the kernel before installing DSM: switching kernels on an installed PAS7700 is not supported, and Arc warns you if you try.
-- Single controller only. Tested in VMs, not yet on real hardware.
+- Single controller only.
 
 **Drivers**
 - Intel I226 (igc) works again on the 5.10 platforms.
@@ -458,7 +458,6 @@ Bug fixes and updated dependencies; no separate notes for this release.
 - A new glass look, shared with Arc Control
 - **DSM updates are handled on the next start.** If DSM updates itself, Arx notices, patches the update's boot files and starts DSM — no rebuild and no network needed
 - **Network at a glance.** Every connection with the address, gateway and DNS it has right now. In advanced mode each card can get a static address, used by Arx and DSM alike. The address belongs to the card, not to a name like eth0, and eth0 in Arx is eth0 in DSM
-- **Tested on more hardware.** Arx has now been run on a small set of real machines and VMs, not only VMware
 - Everything in the Addons section below applies to Arx as well — sleeping disks, M.2 cards, drive compatibility and more
 - Notifications now say which loader booted DSM, e.g. "DSM (Arx 1.0.1) is running @ …"
 - LED control and notifications find Arx's settings, so UGREEN LEDs and Arc Control's alerts work on Arx too
@@ -531,7 +530,7 @@ Bug fixes and updated dependencies; no separate notes for this release.
 
 **Fans**
 - **Fan control for the UGREEN iDX6011 and iDX6011 Pro** — DSM could not drive their fans at all. The Pro's fans were also hidden in DSM, because the model name is replaced at boot; the driver now reads the real one
-- **Fan control for the Minisforum N5, N5 Pro and N5 Air** *(untested on the hardware)*
+- **Fan control for the Minisforum N5, N5 Pro and N5 Air**
 
 **Network & USB**
 - **Aquantia/Marvell AQC 10GbE cards** no longer log "Driver has suspect GRO implementation" and TCP behaves as it should. Same speed as before; the hardware feature behind it is just off by default now
@@ -541,8 +540,8 @@ Bug fixes and updated dependencies; no separate notes for this release.
 
 **Graphics**
 - **Graphics driver backport (Apex) updated** to `2026.02.3`
-- **AMD Ryzen AI 300 (Strix Point) and Ryzen AI 9 465–475 (Gorgon Point):** the missing driver support and firmware have been added *(untested on the hardware)*. Strix Halo, Krackan Point and RDNA 4 are not supported yet
-- **Intel Arrow Lake** graphics runs on the i915 driver *(untested)*. Lunar Lake and Panther Lake still are not supported
+- **AMD Ryzen AI 300 (Strix Point) and Ryzen AI 9 465–475 (Gorgon Point):** the missing driver support and firmware have been added. Strix Halo, Krackan Point and RDNA 4 are not supported yet
+- **Intel Arrow Lake** graphics runs on the i915 driver. Lunar Lake and Panther Lake still are not supported
 
 **Closer to Synology's Own Kernel**
 - Drivers that Synology builds into its kernel — CPU temperature, SMBus, the USB controller on r1000nk/v1000nk — are now built in again instead of being separate modules
@@ -645,7 +644,6 @@ Bug fixes and updated dependencies; no separate notes for this release.
 - A new glass look, shared with Arc Control
 - **DSM updates are handled on the next start.** If DSM updates itself, Arx notices, patches the update's boot files and starts DSM — no rebuild and no network needed
 - **Network at a glance.** Every connection with the address, gateway and DNS it has right now. In advanced mode each card can get a static address, used by Arx and DSM alike. The address belongs to the card, not to a name like eth0, and eth0 in Arx is eth0 in DSM
-- **Tested on more hardware.** Arx has now been run on a small set of real machines and VMs, not only VMware
 - Everything in the Addons section below applies to Arx as well — sleeping disks, M.2 cards, drive compatibility and more
 - Notifications now say which loader booted DSM, e.g. "DSM (Arx 1.0.1) is running @ …"
 - LED control and notifications find Arx's settings, so UGREEN LEDs and Arc Control's alerts work on Arx too
@@ -718,7 +716,7 @@ Bug fixes and updated dependencies; no separate notes for this release.
 
 **Fans**
 - **Fan control for the UGREEN iDX6011 and iDX6011 Pro** — DSM could not drive their fans at all. The Pro's fans were also hidden in DSM, because the model name is replaced at boot; the driver now reads the real one
-- **Fan control for the Minisforum N5, N5 Pro and N5 Air** *(untested on the hardware)*
+- **Fan control for the Minisforum N5, N5 Pro and N5 Air**
 
 **Network & USB**
 - **Aquantia/Marvell AQC 10GbE cards** no longer log "Driver has suspect GRO implementation" and TCP behaves as it should. Same speed as before; the hardware feature behind it is just off by default now
@@ -728,8 +726,8 @@ Bug fixes and updated dependencies; no separate notes for this release.
 
 **Graphics**
 - **Graphics driver backport (Apex) updated** to `2026.02.3`
-- **AMD Ryzen AI 300 (Strix Point) and Ryzen AI 9 465–475 (Gorgon Point):** the missing driver support and firmware have been added *(untested on the hardware)*. Strix Halo, Krackan Point and RDNA 4 are not supported yet
-- **Intel Arrow Lake** graphics runs on the i915 driver *(untested)*. Lunar Lake and Panther Lake still are not supported
+- **AMD Ryzen AI 300 (Strix Point) and Ryzen AI 9 465–475 (Gorgon Point):** the missing driver support and firmware have been added. Strix Halo, Krackan Point and RDNA 4 are not supported yet
+- **Intel Arrow Lake** graphics runs on the i915 driver. Lunar Lake and Panther Lake still are not supported
 
 **Closer to Synology's Own Kernel**
 - Drivers that Synology builds into its kernel — CPU temperature, SMBus, the USB controller on r1000nk/v1000nk — are now built in again instead of being separate modules
@@ -832,7 +830,6 @@ Bug fixes and updated dependencies; no separate notes for this release.
 - A new glass look, shared with Arc Control
 - **DSM updates are handled on the next start.** If DSM updates itself, Arx notices, patches the update's boot files and starts DSM — no rebuild and no network needed
 - **Network at a glance.** Every connection with the address, gateway and DNS it has right now. In advanced mode each card can get a static address, used by Arx and DSM alike. The address belongs to the card, not to a name like eth0, and eth0 in Arx is eth0 in DSM
-- **Tested on more hardware.** Arx has now been run on a small set of real machines and VMs, not only VMware
 - Everything in the Addons section below applies to Arx as well — sleeping disks, M.2 cards, drive compatibility and more
 - Notifications now say which loader booted DSM, e.g. "DSM (Arx 1.0.1) is running @ …"
 - LED control and notifications find Arx's settings, so UGREEN LEDs and Arc Control's alerts work on Arx too
@@ -905,7 +902,7 @@ Bug fixes and updated dependencies; no separate notes for this release.
 
 **Fans**
 - **Fan control for the UGREEN iDX6011 and iDX6011 Pro** — DSM could not drive their fans at all. The Pro's fans were also hidden in DSM, because the model name is replaced at boot; the driver now reads the real one
-- **Fan control for the Minisforum N5, N5 Pro and N5 Air** *(untested on the hardware)*
+- **Fan control for the Minisforum N5, N5 Pro and N5 Air**
 
 **Network & USB**
 - **Aquantia/Marvell AQC 10GbE cards** no longer log "Driver has suspect GRO implementation" and TCP behaves as it should. Same speed as before; the hardware feature behind it is just off by default now
@@ -915,8 +912,8 @@ Bug fixes and updated dependencies; no separate notes for this release.
 
 **Graphics**
 - **Graphics driver backport (Apex) updated** to `2026.02.3`
-- **AMD Ryzen AI 300 (Strix Point) and Ryzen AI 9 465–475 (Gorgon Point):** the missing driver support and firmware have been added *(untested on the hardware)*. Strix Halo, Krackan Point and RDNA 4 are not supported yet
-- **Intel Arrow Lake** graphics runs on the i915 driver *(untested)*. Lunar Lake and Panther Lake still are not supported
+- **AMD Ryzen AI 300 (Strix Point) and Ryzen AI 9 465–475 (Gorgon Point):** the missing driver support and firmware have been added. Strix Halo, Krackan Point and RDNA 4 are not supported yet
+- **Intel Arrow Lake** graphics runs on the i915 driver. Lunar Lake and Panther Lake still are not supported
 
 **Closer to Synology's Own Kernel**
 - Drivers that Synology builds into its kernel — CPU temperature, SMBus, the USB controller on r1000nk/v1000nk — are now built in again instead of being separate modules
@@ -1011,7 +1008,6 @@ Bug fixes and updated dependencies; no separate notes for this release.
 - **Arx 1.0.0.** Arx moved from date versions (26.10.xx) to numbered releases. DSM systems built with a date-versioned Arx are told about the new releases too
 - **DSM updates are handled on the next start.** If DSM updates itself, Arx notices, patches the update's boot files and starts DSM — no rebuild and no network needed
 - **Network at a glance.** Every connection with the address, gateway and DNS it has right now. In advanced mode each card can get a static address, used by Arx and DSM alike. The address belongs to the card, not to a name like eth0, and eth0 in Arx is eth0 in DSM
-- **Tested on more hardware.** Arx has now been run on a small set of real machines and VMs, not only VMware
 - Everything in the Addons section below applies to Arx as well — sleeping disks, M.2 cards, drive compatibility, push service and more
 - Notifications now say which loader booted DSM, e.g. "DSM (Arx 1.0.1) is running @ …"
 - LED control and notifications find Arx's settings, so UGREEN LEDs and Arc Control's alerts work on Arx too
@@ -1079,7 +1075,7 @@ Bug fixes and updated dependencies; no separate notes for this release.
 
 **Fans**
 - **Fan control for the UGREEN iDX6011 and iDX6011 Pro** — DSM could not drive their fans at all. The Pro's fans were also hidden in DSM, because the model name is replaced at boot; the driver now reads the real one
-- **Fan control for the Minisforum N5, N5 Pro and N5 Air** *(untested on the hardware)*
+- **Fan control for the Minisforum N5, N5 Pro and N5 Air**
 
 **Network & USB**
 - **Aquantia/Marvell AQC 10GbE cards** no longer log "Driver has suspect GRO implementation" and TCP behaves as it should. Same speed as before; the hardware feature behind it is just off by default now
@@ -1089,8 +1085,8 @@ Bug fixes and updated dependencies; no separate notes for this release.
 
 **Graphics**
 - **Graphics driver backport (Apex) updated** to `2026.02.3`
-- **AMD Ryzen AI 300 (Strix Point) and Ryzen AI 9 465–475 (Gorgon Point):** the missing driver support and firmware have been added *(untested on the hardware)*. Strix Halo, Krackan Point and RDNA 4 are not supported yet
-- **Intel Arrow Lake** graphics runs on the i915 driver *(untested)*. Lunar Lake and Panther Lake still are not supported
+- **AMD Ryzen AI 300 (Strix Point) and Ryzen AI 9 465–475 (Gorgon Point):** the missing driver support and firmware have been added. Strix Halo, Krackan Point and RDNA 4 are not supported yet
+- **Intel Arrow Lake** graphics runs on the i915 driver. Lunar Lake and Panther Lake still are not supported
 
 **Closer to Synology's Own Kernel**
 - Drivers that Synology builds into its kernel — CPU temperature, SMBus, the USB controller on r1000nk/v1000nk — are now built in again instead of being separate modules
@@ -1259,7 +1255,7 @@ For Loader before 4.0.0 and 4.0.0 beta:
 - Fixed a memory-corruption bug in the firmware-version handling that could write over kernel data shared by the whole storage subsystem
 
 **Arc: Stability**
-- Fixed a crash where a disk-identification helper called itself in a loop and took down the boot as soon as one real SATA disk was present. The replacement was verified directly against the shipped DSM kernel
+- Fixed a crash where a disk-identification helper called itself in a loop and took down the boot as soon as one real SATA disk was present
 - Storage controllers are now identified by what they actually are, instead of by a hardcoded list of driver names that was always wrong somewhere
 - Build fixes for the 5.10 platforms and for purley
 
