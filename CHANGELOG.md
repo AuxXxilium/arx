@@ -4,6 +4,10 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+## 2.0.5
+
+*2026-12-16*
+
 - On computers without a serial port (COM port), or with it switched off in the BIOS, the loader no longer risks stopping at its start or during an automated rebuild. It writes its start screen and the rebuild's steps to that port as well, which on such a computer takes about 4 KB and then holds every further line; it now writes there only what the port takes at once, and nothing when the port has no hardware behind it.
 - On processors whose BIOS keeps x2APIC switched on for good, for example an Intel Core 3 N-series, the loader no longer builds the DS425+ (geminilakenk), whose DSM kernel cannot use x2APIC. DSM would not start there; the build now stops and says to choose a model of another platform, such as SA6400.
 - DSM no longer traps split locks on newer Intel processors, for example a Core i5-14400 or a Core 3 N-series. The loader left split-lock detection switched on, and DSM's kernel cannot switch it off on processors newer than Alder Lake: a program that did a split lock got a warning in DSM's log, one in DSM's own kernel would stop DSM, and a virtual machine could crash. The loader now starts with the same kernel options as Arc's loader (those of Arc 4, without `intremap=off` and `amd_iommu_intr=legacy`), which keep split-lock detection off and keep the loader from switching on other processor features that DSM cannot switch off again. Its messages go to the serial port, the screen shows the Arx menu; the verbose entry still shows them on the screen.
