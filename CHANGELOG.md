@@ -10,6 +10,7 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 - Settings can no longer be saved while the loader is being built, updated or upgraded, or while a clone or dependency update runs: the build used the settings the save replaced. Starting DSM and a loader update are refused meanwhile too, with a message to wait.
 - DSM 7.4 needs a processor with MOVBE and BMI2. On a processor without them, the DSM version list says "not for this CPU", and the Model and Build steps warn that DSM may not start, as in Arc.
 - When the loader itself fails, the reason is now in the boot log instead of nowhere.
+- The loader's own Linux kernel is 6.18.68, as Arc's.
 - Web interface:
   - System Info no longer stays empty when the loader reports no component versions.
   - Quick clicks on several extras or tweaks are no longer lost: each change is saved after the previous one, and the switches wait while a change is saved.
