@@ -4,10 +4,11 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
-- Notifications now arrive in nDesk. If your access token is still registered with Discord, Arx Options says so: Discord notifications will be removed soon, so link that Discord account in nDesk (Settings, Account) and check the registration again; from then on your messages arrive in nDesk. The notification addon in DSM sends to nDesk too.
-- In the web interface's setup steps, the buttons back and forward (with the hardware check on the model step) now sit above the page instead of below it, in the same place on every step, so they no longer have to be scrolled to. In Chrome and Edge they also stay at the top while the page scrolls.
-
-- In the web interface's sidebar, the page you are on keeps the normal colour of its name, and the bar at its left edge now has the colour of its section (blue in Setup, amber in Loader and so on) instead of the highlight colour.
+- Notifications now arrive in nDesk, and the notification addon in DSM sends there too. If your access token is still registered with Discord, Arx Options tells you so: Discord notifications will be removed soon, so link that Discord account in nDesk (Settings, Account) and check the registration again; from then on your messages arrive in nDesk.
+- Web interface:
+  - The back and forward buttons of the setup steps (with the hardware check on the model step) now sit above the page instead of below it, in the same place on every step, so you no longer have to scroll to them. Both have the same width. In Chrome and Edge they stay at the top while the page scrolls.
+  - The sidebar sections have their own colours (Loader in red), and the page you are on keeps the normal colour of its name, with a bar in its section's colour at the left edge.
+  - nDesk Support is the first entry under External.
 
 ## 2.0.8
 
