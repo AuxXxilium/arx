@@ -6,6 +6,8 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 - In the web interface's setup steps, the buttons back and forward (with the hardware check on the model step) now sit above the page instead of below it, in the same place on every step, so they no longer have to be scrolled to. In Chrome and Edge they also stay at the top while the page scrolls.
 
+- In the web interface's sidebar, the page you are on keeps the normal colour of its name, and the bar at its left edge now has the colour of its section (blue in Setup, amber in Loader and so on) instead of the highlight colour.
+
 ## 2.0.8
 
 *2026-12-17*
