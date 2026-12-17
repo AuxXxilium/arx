@@ -4,6 +4,10 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+## 2.0.9
+
+*2026-12-17*
+
 - Notifications now arrive in nDesk, and the notification addon in DSM sends there too. If your access token is still registered with Discord, Arx Options tells you so: Discord notifications will be removed soon, so link that Discord account in nDesk (Settings, Account) and check the registration again; from then on your messages arrive in nDesk.
 - Build and start:
   - The compressed ramdisk option (`rd_compressed`) is gone: DSM did not start from it ("RAMDISK: EOF while reading compressed data"). A loader.json that still has it is read without it, and a loader built with it is built again at the next start.
