@@ -4,6 +4,8 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+- In the web interface's setup steps, the buttons back and forward (with the hardware check on the model step) now sit above the page instead of below it, in the same place on every step, so they no longer have to be scrolled to. In Chrome and Edge they also stay at the top while the page scrolls.
+
 ## 2.0.8
 
 *2026-12-17*
