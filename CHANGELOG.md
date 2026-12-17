@@ -5,18 +5,18 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 ## Next
 
 - Notifications now arrive in nDesk, and the notification addon in DSM sends there too. If your access token is still registered with Discord, Arx Options tells you so: Discord notifications will be removed soon, so link that Discord account in nDesk (Settings, Account) and check the registration again; from then on your messages arrive in nDesk.
-- DSM's start files keep their exact file permissions when the loader adds its changes: the setuid, setgid and sticky bits were lost before, for example on `/tmp` and on `su`, as in Arc.
-- The compressed ramdisk option (`rd_compressed`) is gone, as in Arc: DSM did not start from it ("RAMDISK: EOF while reading compressed data"). A loader.json that still has it is read without it, and a loader built with it is built again at the next start.
-- Settings can no longer be saved while the loader is being built, updated or upgraded, or while a clone or dependency update runs: the build used the settings the save replaced. Starting DSM and a loader update are refused meanwhile too, with a message to wait.
-- When the loader itself fails, the reason is now in the boot log instead of nowhere.
-- The loader's own Linux kernel is 6.18.68, as Arc's.
+- Build and start:
+  - The compressed ramdisk option (`rd_compressed`) is gone: DSM did not start from it ("RAMDISK: EOF while reading compressed data"). A loader.json that still has it is read without it, and a loader built with it is built again at the next start.
+  - DSM's start files keep their exact file permissions when the loader adds its changes: the setuid, setgid and sticky bits were lost before, for example on `/tmp` and on `su`.
+  - Settings can no longer be saved while the loader is being built, updated or upgraded, or while a clone or dependency update runs: the build used the settings the save replaced. Starting DSM and a loader update are refused meanwhile too, with a message to wait.
+  - When the loader itself fails, the reason is now in the boot log.
 - Web interface:
-  - System Info no longer stays empty when the loader reports no component versions.
-  - Quick clicks on several extras or tweaks are no longer lost: each change is saved after the previous one, and the switches wait while a change is saved.
-  - On the model step, a model name is no longer squeezed by its tags on narrower screens: the tags move to their own line.
   - The back and forward buttons of the setup steps (with the hardware check on the model step) now sit above the page instead of below it, in the same place on every step, so you no longer have to scroll to them. Both have the same width. In Chrome and Edge they stay at the top while the page scrolls.
   - The sidebar sections have their own colours (Loader in red), and the page you are on keeps the normal colour of its name, with a bar in its section's colour at the left edge.
   - nDesk Support is the first entry under External.
+  - On the model step, a model name is no longer squeezed by its tags on narrower screens: the tags move to their own line.
+  - Quick clicks on several extras or tweaks are no longer lost: each change is saved after the previous one, and the switches wait while a change is saved.
+  - System Info no longer stays empty when the loader reports no component versions.
 
 ## 2.0.8
 
