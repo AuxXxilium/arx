@@ -8,7 +8,6 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 - DSM's start files keep their exact file permissions when the loader adds its changes: the setuid, setgid and sticky bits were lost before, for example on `/tmp` and on `su`, as in Arc.
 - The compressed ramdisk option (`rd_compressed`) is gone, as in Arc: DSM did not start from it ("RAMDISK: EOF while reading compressed data"). A loader.json that still has it is read without it, and a loader built with it is built again at the next start.
 - Settings can no longer be saved while the loader is being built, updated or upgraded, or while a clone or dependency update runs: the build used the settings the save replaced. Starting DSM and a loader update are refused meanwhile too, with a message to wait.
-- DSM 7.4 needs a processor with MOVBE and BMI2. On a processor without them, the DSM version list says "not for this CPU", and the Model and Build steps warn that DSM may not start, as in Arc.
 - When the loader itself fails, the reason is now in the boot log instead of nowhere.
 - The loader's own Linux kernel is 6.18.68, as Arc's.
 - Web interface:
