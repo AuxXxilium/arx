@@ -4,6 +4,10 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+## 2.0.8
+
+*2026-12-17*
+
 - DS425+ (geminilakenk): DSM can use x2APIC now, and the loader no longer puts `nox2apic` on DSM's command line. On processors whose BIOS keeps x2APIC switched on for good, the DS425+ can be built again.
 
 ## 2.0.6
