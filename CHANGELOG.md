@@ -4,6 +4,10 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+## 2.0.6
+
+*2026-12-17*
+
 - The loader's screen no longer says "No network address yet" and to check the cable while the network card is still getting its address, as in the first seconds after the start: it says it is waiting for a network address and shows the address the moment it is there. An address the screen showed once stays on it, also while the loader stops the network to start DSM or when the address is away for a moment. Only when the loader got no address at all within its minute of waiting does the screen say to check the cable.
 
 ## 2.0.5
