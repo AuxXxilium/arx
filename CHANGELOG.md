@@ -4,7 +4,7 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
-- DS918+, DS920+ and the other apollolake and geminilake models start DSM again on computers with VT-d switched on in the BIOS. Since 2.0.3 the loader left interrupt remapping on when it handed over to DSM, and the DSM kernel of these platforms cannot switch it off, so DSM got no interrupts from its disks and network adapters and never came up, while the screen still showed the address. The loader starts with intremap=off and amd_iommu_intr=legacy again on every platform, as the shell version did, and restarts once by itself after the update so the setting takes effect. On processors whose BIOS keeps x2APIC switched on for good, such as an Intel Core 3 N-series, the loader notices this after one restart and leaves both options off there.
+- DS918+, DS920+ and the other apollolake and geminilake models start DSM again on computers with VT-d switched on in the BIOS. Since 2.0.3 the loader left interrupt remapping on when it handed over to DSM, and the DSM kernel of these platforms cannot switch it off, so DSM got no interrupts from its disks and network adapters and never came up, while the screen still showed the address. The loader starts with intremap=off and amd_iommu_intr=legacy again on every platform, as the shell version did, and restarts once by itself after the update so the setting takes effect. On processors whose BIOS keeps x2APIC switched on for good, such as an Intel Core 3 N-series, the loader checks this beforehand and leaves both options off there, so it never starts with them on such a processor.
 
 ## 2.0.9
 
