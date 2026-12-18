@@ -5,6 +5,7 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 ## Next
 
 - Fans and temperatures of mainboards with an ITE sensor chip show up on more boards without extra boot options. The sensor driver now also finds chips such as the IT8628E that only answer once they are woken up, and on boards whose firmware claims the sensor ports for itself the fans are shown while fan control stays with the board.
+- Intel graphics: the screen keeps showing what the loader left on it once DSM loads the Intel GPU driver, as it already did with AMD graphics. The driver now leaves the display alone and uses the GPU only for transcoding and AI (i915, and xe on newer Intel GPUs). If you need DSM to drive the display, add `i915.probe_display=1` to the command line.
 
 ## 2.0.11
 
