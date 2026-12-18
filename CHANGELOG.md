@@ -4,6 +4,10 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+## 2.0.10
+
+*2026-12-18*
+
 - On computers with VT-d switched on in the BIOS, the loader starts with `intremap=off` and `amd_iommu_intr=legacy` again, as in earlier versions, so it no longer leaves interrupt remapping on when it hands over to DSM. After the update it restarts once by itself so the setting takes effect. On processors whose BIOS keeps x2APIC switched on for good, such as the Intel Core 3 N-series, the loader detects this beforehand and starts without these two options.
 
 ## 2.0.9
