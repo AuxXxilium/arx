@@ -4,6 +4,8 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+- A power cut or a hard reset right after the loader has saved its boot settings no longer leaves them broken. The loader now writes its boot settings, its configuration and the other files it starts from so that they are complete on the loader disk before it goes on, and at the next start it writes boot settings it finds empty or damaged anew, so GRUB and the loader start normally again.
+
 ## 2.0.10
 
 *2026-12-18*
