@@ -4,6 +4,8 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+- The loader's own message "DSM is booting" now reaches your webhook and nDesk on every start of DSM, also after a rebuild (for example after a loader update from Arc Control or the Rebuild entry in the boot menu) and with the reinstall and recovery entries. Until now it was only sent from the normal DSM entry. A check of the Access Token that got no answer from arc.auxxxilium.tech, for example while the service was busy, no longer removes the registration and switches nDesk notifications off; only an Access Token the service does not know does that. Where nDesk notifications were switched off this way, switch them on again under Arx Options.
+
 ## 2.0.12
 
 *2026-12-19*
