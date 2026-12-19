@@ -4,6 +4,10 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+## 2.0.12
+
+*2026-12-19*
+
 - The boot menu has a RAM test, as the shell version of Arc had: "RAM test (Memtest86+)" starts Memtest86+ 9.20 to check the computer's memory, with BIOS and with UEFI. A loader update brings it too.
 - The network cards keep the numbers they had at the first setup (eth0, eth1 and so on, LAN 1, LAN 2 and so on in DSM), in the loader and in DSM. Until now the loader numbered them anew at every start, in the order they sit in the computer, so a USB adapter moved to another port could take the first place from the other card. The loader now stores the order at the first build or start: a card added later goes to the end, and a card that is missing gets its old place back when it returns. An existing installation keeps the order it uses now. On the Network page you can change the order or set it to the order of the slots.
 - USB network adapters, such as the ones in a dock, get the place in DSM's network order (LAN 1, LAN 2 and so on) that the loader gives them again. An adapter that came up a few seconds late, after DSM had already named its network adapters, kept the next free name: the dock's adapter could become LAN 2 instead of LAN 1, and a fixed address set for LAN 1 landed on the other adapter. DSM now waits up to 20 seconds for every adapter in the order before it names them, and checks the order once more just before it starts its network. What it did on each start is in /var/log/arc-sortnetif.log in DSM.
