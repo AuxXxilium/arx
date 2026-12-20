@@ -4,6 +4,10 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+## 2.0.15
+
+*2026-12-20*
+
 - Rebooting into the UEFI firmware settings from DSM (Arc Control, reboot to loader: UEFI) now opens them instead of starting DSM again. The boot menu also has the entry UEFI Firmware Settings, as Arc's has, on computers that start in UEFI mode.
 - The boot menu shows all its entries at once at 1024x768 and above. The lower ones, such as Reboot, Power off and the RAM test, no longer have to be scrolled to.
 - Back to the previous version: an update of Arx or of its dependencies (addons, modules, custom kernel, LKMs, configs, patches) now keeps what it replaces on the loader disk, with your settings and the DSM build made with them. The Update page and the console menu show what going back restores and do it in one step, and the boot menu has a Back to the previous version entry. If DSM did not come up after an update, the boot menu says so and waits 30 seconds, the loader says how many starts failed, and under Update, Go back by itself can do it on its own after 2, 3 or 5 failed starts (off by default: the loader only offers it). Where the loader disk is short of room, the modules and the custom kernel are left out first, and the update and the Update page say what was not kept. Only the newest previous version is kept, and your DSM disks are never touched. It works from the first update made with this version on, in the loader; an update made from Arc Control in DSM does not keep a previous version yet.
