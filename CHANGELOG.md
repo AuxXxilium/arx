@@ -5,6 +5,7 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 ## Next
 
 - Rebooting into the UEFI firmware settings from DSM (Arc Control, reboot to loader: UEFI) now opens them instead of starting DSM again. The boot menu also has the entry UEFI Firmware Settings, as Arc's has, on computers that start in UEFI mode.
+- The boot menu shows all its entries at once at 1024x768 and above. The lower ones, such as Reboot, Power off and the RAM test, no longer have to be scrolled to.
 
 ## 2.0.14
 
