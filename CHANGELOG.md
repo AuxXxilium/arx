@@ -4,6 +4,10 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+## 2.0.14
+
+*2026-12-20*
+
 - Intel graphics: DSM drives the screen again as it did before 26.12.18, on every Intel GPU (integrated graphics of every generation and dedicated cards), with the custom kernels. Once DSM loads the Intel graphics driver, the screen goes black instead of keeping the loader's picture. Keeping that picture caused coloured lines, and on some computers, such as one with a Core i3-4130, DSM did not start. If you added `i915.probe_display=1` to the command line, you can remove it; it is no longer needed.
 
 ## 2.0.13
