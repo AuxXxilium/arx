@@ -14,6 +14,7 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 - Starts into DSM's Reinstall Mode (Junior) or Recovery Mode no longer count as DSM starts that did not come up after an update, so they never lead Go back by itself to the previous version. Only a start of the installed DSM counts.
 - On a phone, the Network page shows each network card as a block of its own with its values one per line, instead of a table that scrolled sideways.
 - The update entry of the boot menu (also loader-reboot.sh update from DSM) said "2.0.16 is the newest release" on a build newer than the newest release. It now says "Arx 2.0.16 is up to date (newest release 2.0.15)", as Arc.
+- The sidebar, its page menu on a phone and the lists of pages beside it (Update, DSM Tools, System) mark the page that is open with a raised grey step and its icon filled in the icon's colour, instead of a bar down the left edge.
 
 ## 2.0.15
 
