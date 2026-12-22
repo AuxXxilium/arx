@@ -11,6 +11,9 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 - Looking for a newer Arx no longer runs into GitHub's limit for requests without sign-in, which every device behind the same internet connection shares: the Update page, the update and Upgrade read the release pages and the release's own checksum files instead, and ask GitHub's API only when those do not answer as expected.
 - When the update check or an update does not work, the Update page says why, in your language: no network connection, no DNS, the loader's clock is wrong (with the time it shows), GitHub's limit, GitHub not reachable, a release not complete yet, or a download damaged on the way. An update from a file says why it was refused: an update for Arc, a loader image instead of update-<version>.zip, an older version made differently, a file that is no Arx update, one that is incomplete or damaged, or not enough room. A damaged file is found before anything is changed.
 - On a phone, a row of buttons wraps onto the next line instead of running past the edge of the screen (the Update page in Russian cut off Check again).
+- Starts into DSM's Reinstall Mode (Junior) or Recovery Mode no longer count as DSM starts that did not come up after an update, so they never lead Go back by itself to the previous version. Only a start of the installed DSM counts.
+- On a phone, the Network page shows each network card as a block of its own with its values one per line, instead of a table that scrolled sideways.
+- The update entry of the boot menu (also loader-reboot.sh update from DSM) said "2.0.16 is the newest release" on a build newer than the newest release. It now says "Arx 2.0.16 is up to date (newest release 2.0.15)", as Arc.
 
 ## 2.0.15
 
