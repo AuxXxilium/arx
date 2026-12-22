@@ -66,7 +66,7 @@ cleanly on `docker stop`. The container presses the VM's power button and waits 
 | Tag | |
 |---|---|
 | `latest` | the current image |
-| `YY.MM.DD` (e.g. `26.12.03`) | a fixed image build |
+| `YY.MM.DD` | a fixed image build |
 
 The tag pins the container image, not the loader. Which Arx release gets installed is
 set by `LOADER_VERSION`. After the first start, the loader is updated only through its
@@ -76,7 +76,7 @@ own update (see [Updates](#updates)).
 
 | Variable | Default | |
 |---|---|---|
-| `LOADER_VERSION` | `latest` | the Arx release installed on the first start, e.g. `1.1.21` |
+| `LOADER_VERSION` | `latest` | the Arx release installed on the first start or a release number |
 | `RAM_SIZE` | `4G` | memory of the DSM VM |
 | `CPU_CORES` | `2` | CPU cores of the DSM VM |
 | `DISK_SIZE` | `32G` | first data disk, `data1.qcow2` in the volume |
