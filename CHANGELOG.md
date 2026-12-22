@@ -10,6 +10,7 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 - A MAC in the settings that is not a MAC address (Arc up to 5.0.15 could write one when rebuilt from Arc Control with VLAN interfaces in DSM) is repaired when Arx reads its settings, and the next build gives that card its MAC again; it never reaches DSM's command line, where the card's own MAC takes its place. VLAN and other virtual interfaces are never counted as network cards.
 - Looking for a newer Arx no longer runs into GitHub's limit for requests without sign-in, which every device behind the same internet connection shares: the Update page, the update and Upgrade read the release pages and the release's own checksum files instead, and ask GitHub's API only when those do not answer as expected.
 - When the update check or an update does not work, the Update page says why, in your language: no network connection, no DNS, the loader's clock is wrong (with the time it shows), GitHub's limit, GitHub not reachable, a release not complete yet, or a download damaged on the way. An update from a file says why it was refused: an update for Arc, a loader image instead of update-<version>.zip, an older version made differently, a file that is no Arx update, one that is incomplete or damaged, or not enough room. A damaged file is found before anything is changed.
+- On a phone, a row of buttons wraps onto the next line instead of running past the edge of the screen (the Update page in Russian cut off Check again).
 
 ## 2.0.15
 
