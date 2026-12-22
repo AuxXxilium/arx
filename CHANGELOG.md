@@ -26,6 +26,8 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 - On a phone, the Network page shows each network card as a block of its own with its values one per line, instead of a table that scrolled sideways.
 - The update entry of the boot menu (also loader-reboot.sh update from DSM) said "2.0.16 is the newest release" on a build newer than the newest release. It now says "Arx 2.0.16 is up to date (newest release 2.0.15)", as Arc.
 - The sidebar, its page menu on a phone and the lists of pages beside it (Update, DSM Tools, System) mark the page that is open with a raised grey step and its icon on a filled tile, instead of a bar down the left edge.
+- New hardware in the loader: the onboard Intel network card of Panther Lake boards, the Realtek network chips RTL8125K, RTL8125CP and RTL9151A, the USB network adapter TRENDnet TUC-ET2G v2.0, the NVMe SSD Memblaze PBlaze5 (it showed no disk) and the wireless receivers of EWEADN mice and Keychron keyboards. Which of them DSM can use as well depends on its own drivers.
+- USB network adapters with the RTL8156B chip could show no link in the loader; they connect again. The NVMe SSDs Micron 2200 and UMIS AM6B0, and Samsung SATA SSDs on AMD controllers, are read without errors in the loader.
 
 ## 2.0.15
 
