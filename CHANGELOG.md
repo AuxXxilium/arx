@@ -30,6 +30,7 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 - The sidebar, its page menu on a phone and the lists of pages beside it (Update, DSM Tools, System) mark the page that is open with a raised grey step and its icon on a filled tile, instead of a bar down the left edge.
 - New hardware in the loader: the onboard Intel network card of Panther Lake boards, the Realtek network chips RTL8125K, RTL8125CP and RTL9151A, the USB network adapter TRENDnet TUC-ET2G v2.0, the NVMe SSD Memblaze PBlaze5 (it showed no disk) and the wireless receivers of EWEADN mice and Keychron keyboards. Which of them DSM can use as well depends on its own drivers.
 - USB network adapters with the RTL8156B chip could show no link in the loader; they connect again. The NVMe SSDs Micron 2200 and UMIS AM6B0, and Samsung SATA SSDs on AMD controllers, are read without errors in the loader.
+- The page asks the server of DSM's boot files a second time before it takes the computer for one without internet and offers to upload the file.
 
 ## 2.0.15
 
