@@ -11,6 +11,7 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 - In the menu looks One UI and Corner, the open page lies on a light tint of its group's color instead of grey.
 - Arx starts on a computer without any graphics in BIOS mode, such as a virtual machine without a display. The boot menu was very slow there, and the start ended in a restart, over and over. The menu then appears on the serial console only.
 - DSM 7.4.1 Update 1 for the FS6420 and RS11626xs+ is in the list as 7.4.1-90080-1. Synology put it in place of the first 7.4.1 file on its server. A loader set to the first 7.4.1 still builds, and an installed DSM is not touched.
+- Arx checks the list of DSM versions it gets from the internet before it uses it: when the list is damaged or incomplete, or without a network, the list on the loader stays. Only versions this Arx can build are offered, and an existing setup keeps its version.
 - OpenSSL in the loader was updated, which closes known security issues.
 
 ## 2.0.16
