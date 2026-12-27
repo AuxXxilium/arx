@@ -4,6 +4,8 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+- On AMD computers with a Marvell 88SE9230 SATA controller, such as the HPE MicroServer Gen10, the controller could hang while Arx was starting, and its disks were missing in Arx and in DSM. The loader now lets the controller reach the memory directly.
+
 ## 2.0.17
 
 *2026-12-25*
