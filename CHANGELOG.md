@@ -4,7 +4,7 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
-- The Model step has an overview of all platforms: what each one is good for, how many CPU threads it can use, what works with HBA, RAID, NVMe, USB and GPU, and whether it fits this computer. You can switch between pictures and the list; phones start with the list.
+- The Model step has an overview of all platforms: which models it has, how many CPU threads it can use, what works with HBA, RAID, NVMe, USB and GPU, and whether it fits this computer. Every platform takes up to 26 drives. You can switch between pictures and the list; phones start with the list.
 - The recommendation no longer calls platforms "Intel" or "AMD Ryzen" platforms: they run on computers of both makers. What Arx recommends is unchanged.
 - On AMD computers with a Marvell 88SE9230 SATA controller, such as the HPE MicroServer Gen10, the controller could hang while Arx was starting, and its disks were missing in Arx and in DSM. The loader now lets the controller reach the memory directly.
 - System Info: copied, downloaded and backed up, MAC addresses and serial numbers show only their last four characters, and so does the console. On the page a button shows them whole.
