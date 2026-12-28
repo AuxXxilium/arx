@@ -4,6 +4,7 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+- Graphics of 12th and 13th generation Intel mobile processors (Alder Lake-P and Raptor Lake-P, such as the i9-12900H) start without switching on GPU Passthrough. Before, their firmware could fail to load and the GPU stayed unusable in DSM.
 - Hardware Check: a network or storage card that has a driver but does not respond to it is now shown as "Does not answer" instead of "Supported", with a note on what to check in the BIOS.
 
 ## 2.0.18
