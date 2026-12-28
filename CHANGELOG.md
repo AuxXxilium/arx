@@ -4,6 +4,10 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+## 2.0.18
+
+*2026-12-28*
+
 - The Model step has an overview of all platforms: which models it has, how many CPU threads it can use, what works with HBA, RAID, NVMe, USB and GPU, and whether it fits this computer. Every platform takes up to 26 drives. You can switch between pictures and the list; phones start with the list.
 - Beside the platforms a card shows what the chosen platform supports, and its models, those with and without an Arc Patch apart. Models without an Arc Patch are also marked by color in the overview.
 - System Info draws the storage and the network as Arc Control does: every drive hangs on its controller, the loader's own drive too, and network cards have the name of their chip.
