@@ -4,6 +4,10 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+## 2.0.20
+
+*2026-12-29*
+
 **Build DSM again in the loader after this update.** Only then does DSM get the new kernel with the security fixes. Your data and settings stay.
 
 - A security gap in the kernel is closed: specially prepared, fragmented IPv6 packets could pass the DSM firewall's rules (CVE-2026-139281). It affects only computers reachable over IPv6.
