@@ -4,6 +4,8 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+- **Encrypted volumes without a TPM.** On models such as DS925+, DS1525+, DS1825+, DS225+, DS425+ and DS725+, DSM only made an encrypted volume if the PC had a TPM. Now it works without one. Volumes your PC's TPM already protects keep working as before.
+
 ## 2.0.20
 
 *2026-12-29*
