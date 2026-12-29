@@ -4,6 +4,8 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+- A security gap in the kernel is closed: specially prepared, fragmented IPv6 packets could pass the DSM firewall's rules (CVE-2026-139281). It affects only computers reachable over IPv6.
+
 ## 2.0.19
 
 *2026-12-28*
