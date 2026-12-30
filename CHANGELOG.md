@@ -4,6 +4,10 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+## 2.0.22
+
+*2026-12-30*
+
 - **Security: many known holes in the network and file parts of the DSM kernels are closed**, among them the IPv6, firewall and NFS server code. The custom kernels have the most of it.
 - Security: the kernel of the loader, the terminal and the files page of the recovery mode, and the fan control are up to date.
 - The update is about 25 MB smaller.
