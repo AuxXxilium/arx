@@ -4,6 +4,9 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+- **Security: many known holes in the network and file parts of the DSM kernels are closed**, among them the IPv6, firewall and NFS server code. The custom kernels have the most of it.
+- Security: the kernel of the loader, the terminal and the files page of the recovery mode, and the fan control are up to date.
+- The update is about 25 MB smaller.
 - **The loader speaks Turkish.** The page follows your browser's language, or pick Türkçe in the account menu. English fills in whatever is missing. Corrections are welcome.
 - On a phone, a long press on a file or folder opens its menu.
 - Hardware Check no longer warns about missing firmware files for Marvell AQtion network cards.
