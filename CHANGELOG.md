@@ -4,6 +4,9 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+- **Drives added later no longer stay "Unverified".** A drive that was plugged in while DSM was running was shown as unverified, and its storage pool as "At risk", until the next restart. DSM now accepts it within seconds, and drives that are already affected are put right.
+- With the dark look on, the page is dark from the first moment.
+
 ## 2.0.22
 
 *2026-12-30*
