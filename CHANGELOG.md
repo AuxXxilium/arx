@@ -4,6 +4,8 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+- **The loader still gets online when your router's DNS server does not answer:** Google's servers are then a reserve. If you set a DNS server yourself, only that one is asked. DSM is not affected.
+
 ## 2.0.24
 
 *2027-01-01*
