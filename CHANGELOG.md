@@ -4,6 +4,11 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 ## Next
 
+**If you use fan control, build DSM again in the loader after this update.** Only then does DSM get the change. Your data and settings stay.
+
+- **Fan control no longer takes over the IT8620E chip.** On some boards with it, for example from Gigabyte, the computer switched off at once when Arx took over the fans. On these boards the mainboard now always controls the fans; temperatures and speeds are still shown.
+- **The loader's page opens again without a network card.** When no network card was found, the first page stopped loading. It now says what is missing.
+
 ## 2.0.25
 
 *2027-01-02*
