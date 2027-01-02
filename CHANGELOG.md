@@ -8,6 +8,7 @@ What each Arx release brings, the newest first. Arx is released together with Ar
 
 - **Important for ext4: a fault of the custom kernel could lose data.** It concerns the custom kernels for the 5.x platforms (for example SA6400, DS425+, DS1825+) since October 2026. When a program wrote to ext4 directly to the drive, past the memory (`O_DIRECT`), one block after the other, every block landed in the same place, without an error. Btrfs volumes, ordinary copies and network shares are not affected, and neither is DSM's own kernel. If you made copies or images onto an ext4 volume with such a program, for example `dd` with `oflag=direct`, please check them and make them again. Thank you, Jay187, for the excellent report.
 - **The loader still gets online when your router's DNS server does not answer:** Google's servers are then a reserve. If you set a DNS server yourself, only that one is asked. DSM is not affected.
+- **USB devices are seen on every port again when the board has a USB hub.** One hub, on the board or plugged in, hid the other ports of the same USB controller from DSM, for example for a Zigbee or Bluetooth stick used in a virtual machine. Thank you, ta611966, for finding it.
 
 ## 2.0.24
 
